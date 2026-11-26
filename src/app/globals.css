@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/*
+ * 레트로 터미널 테마. 브랜드상 다크 단일 테마로 운영한다.
+ * 막대 색(--bar)은 dataviz validator 로 #111814 표면 대비 검증됨.
+ */
+:root {
+  --bg: #0b0f0c;
+  --surface: #111814;
+  --surface-2: #17211b;
+  --line: #24342a;
+  --ink: #d7f5dc;
+  --ink-2: #a3c9ab;
+  --muted: #6f8f77;
+  --phosphor: #4ef08a;
+  --amber: #ffb547;
+  --bar: #29a862;
+  --danger: #ff6b6b;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-phosphor: var(--phosphor);
+  --color-amber: var(--amber);
+  --color-bar: var(--bar);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-noto-kr), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+/* CRT 스캔라인 — 은은하게 */
+.crt::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: 50;
+}
+
+.glow {
+  text-shadow: 0 0 12px rgba(78, 240, 138, 0.45);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.cursor::after {
+  content: "▌";
+  margin-left: 2px;
+  animation: blink 1s steps(1) infinite;
+  color: var(--phosphor);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor::after {
+    animation: none;
+  }
+}
